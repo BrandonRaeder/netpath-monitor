@@ -1,0 +1,14 @@
+[Unit]
+Description=netpath-monitor smart HTTP proxy / HTTP-to-SOCKS5 bridge (127.0.0.1:40001)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/netpath-monitor proxy --mode smart --port 40001
+Restart=on-failure
+RestartSec=3
+Nice=5
+
+[Install]
+WantedBy=default.target

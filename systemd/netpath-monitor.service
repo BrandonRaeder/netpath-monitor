@@ -1,0 +1,14 @@
+[Unit]
+Description=netpath-monitor — T-Mobile 464XLAT & WARP/VPN bottleneck watcher
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/netpath-monitor daemon --interval 2 --probe-interval 900
+Restart=on-failure
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Direct executable launcher for warp-auto (surgical per-command WARP/VPN wrapper)."""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from netpath_monitor.cli import warp_auto_main
+
+if __name__ == "__main__":
+    raise SystemExit(warp_auto_main())

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Syntax check
+        run: python -m compileall -q netpath_monitor tests
+
+      - name: Run unit tests (stdlib only)
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify CLI launchers
+        run: |
+          ./bin/netpath-monitor --version
+          ./bin/warp-auto --help
+
+      - name: Verify package install with rich TUI extra
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[tui]"
+          netpath-monitor --version
+          warp-auto --help
+          python -m unittest discover -s tests -v

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netpath-monitor"
+version = "0.1.0"
+description = "Linux system monitor for detecting T-Mobile 464XLAT / IPv4 download bottlenecks and recommending surgical WARP or alternate VPN/proxy routing."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = [
+    "t-mobile",
+    "464xlat",
+    "clat",
+    "nat64",
+    "ipv6",
+    "cloudflare-warp",
+    "vpn",
+    "network-monitor",
+    "huggingface",
+    "linux",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+tui = ["rich>=13.0"]
+
+[project.urls]
+Homepage = "https://github.com/BrandonRaeder/netpath-monitor"
+Repository = "https://github.com/BrandonRaeder/netpath-monitor"
+Issues = "https://github.com/BrandonRaeder/netpath-monitor/issues"
+
+[project.scripts]
+netpath-monitor = "netpath_monitor.cli:main"
+warp-auto = "netpath_monitor.cli:warp_auto_main"
+
+[tool.setuptools.packages.find]
+include = ["netpath_monitor*"]
